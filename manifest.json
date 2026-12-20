@@ -50,12 +50,7 @@
       "opening": "nocturne/opening.txt",
       "notes": "The client accepted both theses at the first showing and asked once for the four problems of the first report to be fixed. The run never saw its page and handed every visual check over. Three defects it introduced are in the receipt: from 1100 px wide the star list runs over the dome (near the end of the clip), a picked star's magnitude line covers its name, and on a phone the hero panel hides the bottom of the dome.",
       "source": "nocturne/source",
-      "demo": "/nocturne/",
-      "readme": true,
-      "readme_order": 2,
-      "readme_title": "Nocturne: a planetarium's landing page (plain CSS)",
-      "readme_caption": "Asked for a planetarium's landing page from an empty template and a star catalogue, the run drew 403 stars and Saturn as they stand over Lisbon at 22:00 on 9 October 2026, lit brightest first as it scrolls to night.",
-      "readme_note": "Defect: from 1100 px wide the star list runs over the dome (end of the clip); two more in the receipt. The run could not open its page in a browser. A headless run of this brief came out plain first."
+      "demo": "/nocturne/"
     },
     {
       "id": "chef-ovatio",
@@ -95,7 +90,7 @@
       "demo": "https://chef-ovatio.demos.genjutsu.athevon.dev",
       "source_note": "Source: the client's private repository",
       "readme": true,
-      "readme_order": 3,
+      "readme_order": 1,
       "readme_title": "Chef Ovatio: a private chef's seven-page site (Astro)",
       "readme_caption": "A real private chef's site, seven pages in French and English, made from his public Instagram profile and two answers; scrolling the home, the plate sets like a sun behind a cobalt horizon.",
       "readme_note": "The edit, made since: door titles that could not be read across their photos now stand on them. The last fix round was not reviewed. Filmed from the live site, whose contact details are still blank."
