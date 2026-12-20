@@ -108,14 +108,14 @@ node bin/record.mjs --take etale/takes/clip.json --out /tmp/etale-clip
 
 It writes the stills and `clip.webp` under `--out` and prints a JSON summary; its header documents every take option.
 
-The README hero is cut from one take of genjutsu.athevon.dev and has its own encode script, which replaces the recorder's encoder (`--max-kb` is raised only so that the recorder's own encoder stops at its first attempt). Film it again whenever the site's homepage changes:
+The README hero is one take of genjutsu.athevon.dev's opening: the 幻 written stroke by stroke, then the browser, the Android phone and the iPhone replaying it. The page stays still around the stroke, so the recorder's own encoder keeps it at full width. Film it again whenever the site's opening changes:
 
 ```sh
-node bin/record.mjs --take readme-media/takes/hero-site.json --out /tmp/hero-site --max-kb 100000 --keep-frames
-python3 readme-media/takes/encode-hero.py /tmp/hero-site/frames readme-media/hero-site.webp 70 1200 0:123:16 123=900,134:162:20 162=1500 217=1700 254=800,267:311:8,311=500 320=1900
+node bin/record.mjs --take readme-media/takes/hero-site.json --out /tmp/hero-site --max-kb 700 --width 1200
+cp /tmp/hero-site/clip.webp readme-media/hero-site.webp
 ```
 
-The frame numbers are the take's own, so a changed take needs its cuts found again. `readme-media/hero-site-poster.png` is its first frame at 1200 px.
+The tour of the earlier homepage (2026-11-06) was cut with `readme-media/takes/encode-hero.py`, which stays for a take with cuts; `readme-media/hero-site-poster.png` is that earlier clip's first frame. The genjutsu README no longer shows a `cast` clip; the one below is kept for the README tags that still link it.
 
 The README's `cast` clip is not a recorded run either: it films the demos the site draws for `cast` (the gallery, the whole page, then the navbar), which the genjutsu README says. It only lets each tab play on its own: an album clicked by the recorder, or the switch to `what you have`, left the cover travel in a wrong state in virtual time. Its frames are cropped to the stage, then encoded in one section per tab at 24 fps:
 

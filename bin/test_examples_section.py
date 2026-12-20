@@ -787,20 +787,19 @@ class ExamplesSectionTest(unittest.TestCase):
         self.assertEqual(self.run_gen("--readme", str(target), "--write").returncode, 0)
         self.assertNotEqual(self.run_gen("--compact", "--readme", str(target), "--check").returncode, 0)
 
-    def test_the_real_manifest_gives_the_two_compact_examples(self):
-        # the README shows the site's cast demos above this block, so the block
-        # carries paint and bunshin only
+    def test_the_real_manifest_gives_the_one_compact_example(self):
+        # the README shows one example, the strongest: Chef Ovatio; every other
+        # run is one link away
         r = subprocess.run([sys.executable, str(SCRIPT), "--manifest", str(REAL_MANIFEST), "--ref", REF,
                             "--compact"], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
         data = json.loads(REAL_MANIFEST.read_text())
-        self.assertEqual([e["id"] for e in data["examples"] if e.get("readme")], ["nocturne", "chef-ovatio"])
+        self.assertEqual([e["id"] for e in data["examples"] if e.get("readme")], ["chef-ovatio"])
         self.assertEqual([l.split(" · ")[0] for l in r.stdout.splitlines() if l.startswith("### ")],
-                         ["### `paint`", "### `bunshin`"])
-        self.assertEqual(r.stdout.count("\n### "), 2)
-        self.assertEqual(r.stdout.count("<img "), 2)
+                         ["### `bunshin`"])
+        self.assertEqual(r.stdout.count("<img "), 1)
         self.assertIn(f"[the one SwiftUI case, six runs of one prompt]({BLOB}/etale-ios/receipt.md)", r.stdout)
-        self.assertIn("Two of nine recorded examples. The other seven, including the three that came out plain "
+        self.assertIn("One of nine recorded examples. The other eight, including the three that came out plain "
                       "or thin and [the one SwiftUI case", r.stdout)
         self.assertIn("before `bunshin` shipped", r.stdout)
         self.assertIn("(https://genjutsu.athevon.dev/examples)", r.stdout)
